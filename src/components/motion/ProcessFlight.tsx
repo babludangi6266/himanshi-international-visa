@@ -17,10 +17,10 @@ export default function ProcessFlight({ steps }: { steps: string[] }) {
       <div className="flow-grid" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
         <div className="flow-mobile-rail" aria-hidden="true">
           <motion.span className="flow-mobile-fill" style={{ height: still ? '100%' : mobileFill }} />
-          <motion.span className="flow-mobile-plane" style={{ top: still ? '94%' : mobileTop }}>
-            <Plane size={26} />
-          </motion.span>
         </div>
+        <motion.span className="flow-mobile-plane" aria-hidden="true" style={{ top: still ? '94%' : mobileTop }}>
+          <Plane size={20} />
+        </motion.span>
         {steps.map((label, i) => (
           <Step key={label} label={label} i={i} n={n} progress={smooth} still={!!still} />
         ))}

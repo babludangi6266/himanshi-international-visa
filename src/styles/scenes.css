@@ -166,7 +166,8 @@
   display: block;
 }
 
-.flow-mobile-rail {
+.flow-mobile-rail,
+.flow-mobile-plane {
   display: none;
 }
 
@@ -206,18 +207,20 @@
   }
 
   .flow-mobile-plane {
+    display: grid;
     position: absolute;
-    left: 50%;
+    left: 18.5px;
+    z-index: 3;
     translate: -50% -50%;
     rotate: 180deg;
-    display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--violet);
+    background: linear-gradient(135deg, #c04fc8, var(--violet));
     color: var(--white);
     box-shadow: 0 8px 18px -4px #a000a899, 0 0 0 4px #f4eef6;
+    pointer-events: none;
   }
 
   .flow-mobile-plane svg {
