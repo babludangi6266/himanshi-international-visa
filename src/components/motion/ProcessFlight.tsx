@@ -8,11 +8,19 @@ export default function ProcessFlight({ steps }: { steps: string[] }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 78%', 'end 50%'] });
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
   const left = useTransform(smooth, [0, 1], ['1%', '97%']);
+  const mobileTop = useTransform(smooth, [0, 1], ['4%', '94%']);
+  const mobileFill = useTransform(smooth, [0, 1], ['0%', '100%']);
   const n = steps.length;
 
   return (
     <div className="flow" ref={ref}>
       <div className="flow-grid" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+        <div className="flow-mobile-rail" aria-hidden="true">
+          <motion.span className="flow-mobile-fill" style={{ height: still ? '100%' : mobileFill }} />
+          <motion.span className="flow-mobile-plane" style={{ top: still ? '94%' : mobileTop }}>
+            <Plane size={26} />
+          </motion.span>
+        </div>
         {steps.map((label, i) => (
           <Step key={label} label={label} i={i} n={n} progress={smooth} still={!!still} />
         ))}
@@ -34,9 +42,13 @@ function Step({ label, i, n, progress, still }: { label: string; i: number; n: n
   const above = i % 2 === 0;
   return (
     <>
-      <motion.div className={`flow-label ${above ? 'up' : 'down'}`} style={{ gridColumn: i + 1, gridRow: above ? 1 : 3, opacity: still ? 1 : dim }}>
+      <motion.div
+        className={`flow-label ${above ? 'up' : 'down'}`}
+        data-step={`Step 0${i + 1}`}
+        style={{ gridColumn: i + 1, gridRow: above ? 1 : 3, opacity: still ? 1 : dim }}
+      >
         <span className="num">{i + 1}</span>
-        <span className="txt">{label}</span>
+        <span className="txt" data-step={`Step 0${i + 1}`}>{label}</span>
       </motion.div>
       <div className="flow-chev" style={{ gridColumn: i + 1, gridRow: 2 }} aria-hidden="true">
         <motion.span style={{ opacity: still ? 1 : fill }} />
