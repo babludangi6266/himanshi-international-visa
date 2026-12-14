@@ -1,0 +1,48 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { destinations } from '../../data/destinations.js';
+const tints = ['#f7ecf8', '#eef0f8', '#f1f5f1', '#faeff2'];
+---
+<ul class="cards">
+  {destinations.map((d, i) => (
+    <li style={`--tint:${tints[i % 4]}`}>
+      <a class="photo" href={`/destinations/${d.slug}/`} tabindex="-1" aria-hidden="true">
+        <span class="code">{d.code}</span>
+        <Photo slug={d.slug} sizes="(max-width: 800px) 95vw, 560px" />
+      </a>
+      <div class="body">
+        <div class="head">
+          <img class="flag" src={`/flags/${d.flag}.svg`} alt="" width="92" height="92" loading="lazy" />
+          <div><h2>{d.name}</h2><p class="tag">{d.tagline}</p></div>
+        </div>
+        <h3>Key benefits:</h3>
+        <ul class="checks">{d.benefits.map((b) => <li><Icon name="check" size={18} />{b}</li>)}</ul>
+        <p class="meta"><b>Top universities:</b> {d.universities}</p>
+        <p class="meta"><b>Popular cities:</b> {d.cities}</p>
+        <a class="btn" href={`/destinations/${d.slug}/`}>Explore {d.name} visas</a>
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+  .cards > li { display: flex; flex-direction: column; background: var(--tint); border-radius: 20px; overflow: hidden; }
+  .photo { position: relative; display: block; aspect-ratio: 16 / 8; background: linear-gradient(150deg, #1b1720, var(--violet)); }
+  .code { position: absolute; inset: 0; display: grid; place-items: center; font: 800 5rem var(--display); color: #ffffff33; letter-spacing: -.04em; }
+  .body { display: flex; flex-direction: column; flex: 1; padding: 0 clamp(1.25rem, 3vw, 2.25rem) 2rem; }
+  .head { display: flex; align-items: flex-start; gap: 1.1rem; margin-top: -46px; margin-bottom: 1.5rem; position: relative; }
+  .head > div { padding-top: 54px; }
+  .flag { flex: none; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 5px solid var(--white); box-shadow: 0 10px 24px -10px #08090b99; background: var(--white); }
+  h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  .tag { color: var(--muted); }
+  h3 { font-size: 1.15rem; color: var(--violet); margin-bottom: .8rem; }
+  .checks { display: grid; gap: .55rem; margin-bottom: 1.4rem; }
+  .checks li { display: flex; gap: .7rem; align-items: flex-start; line-height: 1.5; }
+  .checks :global(svg) { flex: none; margin-top: 3px; color: var(--violet); }
+  .meta { margin-top: .4rem; font-size: .98rem; }
+  .meta b { color: var(--violet); font-weight: 600; }
+  .btn { margin-top: auto; align-self: flex-start; }
+  .meta + .btn { margin-top: 1.6rem; }
+  @media (max-width: 800px) { .cards { grid-template-columns: 1fr; } }
+</style>

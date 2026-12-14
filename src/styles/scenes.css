@@ -1,0 +1,516 @@
+/* Styles for the Framer Motion components: HeroScene, ProcessFlight, NationTabs, FlyBy. */
+
+/* ---------- Hero scene ---------- */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  aspect-ratio: 600 / 560;
+}
+
+.scene-sun {
+  position: absolute;
+  right: -6%;
+  top: 0;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #c02ac8, var(--violet) 55%, #5a0660);
+}
+
+.scene-ring {
+  position: absolute;
+  left: 2%;
+  top: 10%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--violet);
+  opacity: .25;
+}
+
+.arch-wrap {
+  position: absolute;
+}
+
+.arch {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: linear-gradient(160deg, #1b1720, #4a054c);
+  box-shadow: 0 30px 50px -30px #08090b;
+}
+
+.arch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arch figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem .75rem .8rem;
+  text-align: center;
+  color: var(--white);
+  font: 600 .95rem var(--display);
+  background: linear-gradient(transparent, #08090bd9);
+}
+
+.scene-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--violet);
+}
+
+.scene-sky .trail {
+  opacity: .55;
+}
+
+.scene-sky .plane {
+  fill: var(--black);
+  stroke: #fff;
+  stroke-width: 1.6;
+  paint-order: stroke;
+  filter: drop-shadow(0 14px 12px #08090b55);
+}
+
+.scene-sky .ambient {
+  fill: var(--violet);
+  opacity: .45;
+}
+
+/* ---------- Process arrow ---------- */
+.flow {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.flow-grid {
+  display: grid;
+  align-items: center;
+  column-gap: 0;
+}
+
+.flow-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  text-align: left;
+  padding-inline: .25rem;
+}
+
+.flow-label.up {
+  align-self: end;
+  padding-bottom: 1rem;
+}
+
+.flow-label.down {
+  align-self: start;
+  padding-top: 1rem;
+}
+
+.flow-label .num {
+  font: 800 2rem/1 var(--display);
+  color: var(--violet);
+}
+
+.flow-label .txt {
+  font-size: .88rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.flow-chev {
+  position: relative;
+  justify-self: center;
+  width: 124%;
+  height: 78px;
+  background: #ecd2ee;
+  clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%, 22% 50%);
+}
+
+.flow-chev span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c04fc8, var(--violet));
+}
+
+.flow-lane {
+  position: relative;
+  height: 78px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flow-plane {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: 90deg;
+  color: var(--white);
+  filter: drop-shadow(0 6px 8px #08090b66);
+}
+
+.flow-plane svg {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .flow-grid {
+    display: flex !important;
+    flex-direction: column;
+    gap: .9rem;
+    text-align: left;
+  }
+
+  .flow-chev,
+  .flow-lane {
+    display: none;
+  }
+
+  .flow-label {
+    opacity: 1 !important;
+    align-self: stretch !important;
+    padding: .9rem 1.1rem !important;
+    background: var(--white);
+    border-radius: 12px;
+    border-left: 4px solid var(--violet);
+  }
+
+  .flow-label .txt {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Nation tabs ---------- */
+.nation-tabs {
+  display: flex;
+  gap: .25rem;
+  padding: .4rem;
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px -26px #3a0840;
+  scrollbar-width: none;
+}
+
+.nation-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nation-tabs button {
+  position: relative;
+  flex: 1 0 auto;
+  padding: .85rem 1.2rem;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+  font: 500 1rem var(--body);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nation-tabs button[aria-selected='true'] {
+  color: var(--white);
+}
+
+.nation-tabs .pill {
+  position: absolute;
+  inset: 0;
+  background: var(--violet);
+  border-radius: 10px;
+}
+
+.nation-tabs .tab-text {
+  position: relative;
+}
+
+.nation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.nation-grid a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.nation-grid a:hover,
+.nation-grid a:focus-visible {
+  border-color: var(--violet);
+  box-shadow: 0 14px 28px -20px var(--violet);
+}
+
+.nation-grid img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 1000px) {
+  .nation-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .nation-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+  }
+
+  .nation-grid a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: .9rem;
+    font-size: .95rem;
+  }
+}
+
+/* ---------- Fly-by plane ---------- */
+.flyby {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Success showcase ---------- */
+.success-stage { position: relative; width: 100%; max-width: 460px; margin-inline: auto; padding: .5rem; }
+.success-orb { position: absolute; right: -4%; top: -4%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #e5b6e866, #a000a81c 58%, transparent 74%); filter: blur(8px); pointer-events: none; }
+.success-ring { position: absolute; left: 2%; bottom: 4%; width: 38%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #a000a833; pointer-events: none; }
+.success-card { position: relative; margin: 0; aspect-ratio: 4 / 4.4; }
+.success-media { width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 84% 82% at 54% 48%, #000 50%, rgba(0, 0, 0, .55) 74%, transparent 98%); mask-image: radial-gradient(ellipse 84% 82% at 54% 48%, #000 50%, rgba(0, 0, 0, .55) 74%, transparent 98%); }
+.success-media img { width: 100%; height: 100%; object-fit: cover; will-change: transform; filter: brightness(1.04) contrast(1.02); }
+.success-badge { position: absolute; left: 1.25rem; bottom: 1rem; z-index: 2; display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.05rem; border-radius: 999px; background: #fffffff0; border: 1px solid var(--line); backdrop-filter: blur(8px); color: var(--black); font: 600 .92rem var(--display); box-shadow: 0 14px 28px -14px #3a084044; }
+.success-dot { width: 9px; height: 9px; border-radius: 50%; background: #2bb98b; box-shadow: 0 0 0 4px #2bb98b33; flex: none; }
+.success-plane { margin-left: .25rem; color: var(--violet); display: grid; place-items: center; rotate: 45deg; }
+@media (max-width: 920px) { .success-stage { max-width: 390px; } }
+
+.flyby-plane {
+  position: absolute;
+  margin: -35px 0 0 -35px;
+  color: var(--violet);
+  opacity: .85;
+  filter: drop-shadow(0 10px 8px #08090b33);
+}
+
+/* ---------- Light-mode corner half-fade heroes ---------- */
+.corner-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f8f5fa 100%); border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+.corner-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: min(60%, 820px); pointer-events: none; z-index: 0; -webkit-mask-image: radial-gradient(ellipse 92% 112% at 86% 44%, #000 28%, rgba(0, 0, 0, .7) 52%, rgba(0, 0, 0, .2) 74%, transparent 94%); mask-image: radial-gradient(ellipse 92% 112% at 86% 44%, #000 28%, rgba(0, 0, 0, .7) 52%, rgba(0, 0, 0, .2) 74%, transparent 94%); }
+.corner-hero-media img { filter: brightness(1.06) saturate(1.08); }
+.corner-hero-inner { position: relative; z-index: 1; }
+.corner-hero-copy { max-width: 58ch; }
+.corner-crumb { display: inline-flex; gap: .6rem; margin-bottom: 1.15rem; padding: .42rem .9rem; background: #fffffff0; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; }
+.corner-crumb span:last-child { color: var(--muted); }
+@media (max-width: 900px) {
+  .corner-hero { padding-bottom: clamp(9rem, 28vw, 13rem); }
+  .corner-hero-media { top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(12rem, 42vw, 17rem); -webkit-mask-image: radial-gradient(ellipse 105% 95% at 72% 86%, #000 24%, rgba(0, 0, 0, .58) 54%, transparent 88%); mask-image: radial-gradient(ellipse 105% 95% at 72% 86%, #000 24%, rgba(0, 0, 0, .58) 54%, transparent 88%); }
+}
+
+.flyby-plane svg {
+  display: block;
+}
+
+/* ---------- Success corner half-fade ---------- */
+.success-corner {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(62%, 760px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 84% 48%, #000 28%, rgba(0, 0, 0, 0.52) 56%, transparent 86%);
+  mask-image: radial-gradient(ellipse 92% 94% at 84% 48%, #000 28%, rgba(0, 0, 0, 0.52) 56%, transparent 86%);
+}
+
+.success-corner-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.success-corner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.06) contrast(1.02) saturate(1.08);
+  will-change: transform;
+}
+
+@media (max-width: 920px) {
+  .success-corner {
+    width: 100%;
+    opacity: .45;
+    -webkit-mask-image: radial-gradient(ellipse 95% 80% at 85% 25%, #000 15%, rgba(0, 0, 0, 0.35) 50%, transparent 85%);
+    mask-image: radial-gradient(ellipse 95% 80% at 85% 25%, #000 15%, rgba(0, 0, 0, 0.35) 50%, transparent 85%);
+  }
+}
+
+/* ---------- Global smooth scroll, parallax & corner half-fade ---------- */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), #d455db);
+  transform-origin: 0% 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.parallax-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.parallax-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.corner-fade {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(60%, 780px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 96% at 86% 42%, #000 30%, rgba(0, 0, 0, 0.55) 58%, transparent 88%);
+  mask-image: radial-gradient(ellipse 92% 96% at 86% 42%, #000 30%, rgba(0, 0, 0, 0.55) 58%, transparent 88%);
+}
+
+.corner-fade img {
+  filter: brightness(1.05) saturate(1.08);
+}
+
+@media (max-width: 920px) {
+  .corner-fade {
+    width: 100%;
+    opacity: .42;
+    -webkit-mask-image: radial-gradient(ellipse 95% 82% at 85% 22%, #000 18%, rgba(0, 0, 0, 0.38) 52%, transparent 86%);
+    mask-image: radial-gradient(ellipse 95% 82% at 85% 22%, #000 18%, rgba(0, 0, 0, 0.38) 52%, transparent 86%);
+  }
+}
+
+/* ---------- Success corner half-fade ---------- */
+.success-corner {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(62%, 760px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 94% at 84% 48%, #000 28%, rgba(0, 0, 0, 0.52) 56%, transparent 86%);
+  mask-image: radial-gradient(ellipse 92% 94% at 84% 48%, #000 28%, rgba(0, 0, 0, 0.52) 56%, transparent 86%);
+}
+
+.success-corner-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.success-corner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.06) contrast(1.02) saturate(1.08);
+  will-change: transform;
+}
+
+@media (max-width: 920px) {
+  .success-corner {
+    width: 100%;
+    opacity: .45;
+    -webkit-mask-image: radial-gradient(ellipse 95% 80% at 85% 25%, #000 15%, rgba(0, 0, 0, 0.35) 50%, transparent 85%);
+    mask-image: radial-gradient(ellipse 95% 80% at 85% 25%, #000 15%, rgba(0, 0, 0, 0.35) 50%, transparent 85%);
+  }
+}
+
+/* ---------- Global smooth scroll, parallax & corner half-fade ---------- */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), #d455db);
+  transform-origin: 0% 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.parallax-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.parallax-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.corner-fade {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(60%, 780px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 96% at 86% 42%, #000 30%, rgba(0, 0, 0, 0.55) 58%, transparent 88%);
+  mask-image: radial-gradient(ellipse 92% 96% at 86% 42%, #000 30%, rgba(0, 0, 0, 0.55) 58%, transparent 88%);
+}
+
+.corner-fade img {
+  filter: brightness(1.05) saturate(1.08);
+}
+
+@media (max-width: 920px) {
+  .corner-fade {
+    width: 100%;
+    opacity: .42;
+    -webkit-mask-image: radial-gradient(ellipse 95% 82% at 85% 22%, #000 18%, rgba(0, 0, 0, 0.38) 52%, transparent 86%);
+    mask-image: radial-gradient(ellipse 95% 82% at 85% 22%, #000 18%, rgba(0, 0, 0, 0.38) 52%, transparent 86%);
+  }
+}

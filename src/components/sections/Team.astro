@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { team } from '../../data/team.js';
+---
+<section class="section">
+  <div class="wrap">
+    <h2>Our trusted visa support team</h2>
+    <p class="sub">The people who will handle your file from the first call to the decision</p>
+    <ul>
+      {team.map((m) => (
+        <li><span class="avatar"><Icon name="person" size={64} /></span><h3>{m.role}</h3>{m.name && <p>{m.name}</p>}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .sub { font: 600 clamp(1.1rem, 2vw, 1.4rem) var(--display); color: #9a959e; margin-top: .6rem; max-width: 40ch; }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.5rem; padding: 1.25rem; background: linear-gradient(135deg, var(--black), #3a0840 70%, var(--violet)); border-radius: 18px; }
+  li { text-align: center; color: var(--white); padding: 1.5rem .75rem; }
+  .avatar { display: grid; place-items: center; width: 130px; height: 130px; margin: 0 auto 1.1rem; border-radius: 50%; background: #ffffff1c; box-shadow: inset 0 0 0 2px #ffffff40; color: #ffffffb0; }
+  h3 { font-size: 1.15rem; }
+  li p { margin: .2rem auto 0; color: #e8d6ea; font-size: .95rem; }
+  @media (max-width: 800px) { ul { grid-template-columns: 1fr 1fr; } .avatar { width: 100px; height: 100px; } }
+</style>

@@ -1,0 +1,41 @@
+---
+// Left: text. Right: arch-shaped photos with a plane that flies in (Framer Motion).
+import HeroScene from '../motion/HeroScene.tsx';
+import Icon from './Icon.astro';
+import { responsive } from '../../data/media.js';
+import { destinations } from '../../data/destinations.js';
+
+const { title, text, variant = 'inner', picks = [], checks = [], crumb, cta } = Astro.props;
+const shots = await Promise.all(picks.map(async ([slug, n = 1]) => {
+  const d = destinations.find((x) => x.slug === slug);
+  const img = await responsive(slug, n, [400, 700]);
+  return { ...(img ?? { alt: d?.name ?? '' }), label: d?.city ?? '' };
+}));
+---
+<section class:list={['hero', variant]}>
+  <div class="wrap grid">
+    <div class="copy">
+      <h1>{title}</h1>
+      {text && <p class="lead">{text}</p>}
+      {checks.length > 0 && <ul>{checks.map((c) => <li><Icon name="check" size={18} />{c}</li>)}</ul>}
+      {cta && <a class="btn" href={cta[1]}>{cta[0]}</a>}
+      {crumb && <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{crumb}</span></nav>}
+    </div>
+    <HeroScene client:load shots={shots} variant={variant} />
+  </div>
+</section>
+<style>
+  .hero { overflow: hidden; background: linear-gradient(180deg, #fff 0%, var(--mist) 100%); }
+  .grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem 3rem; align-items: center; min-height: min(580px, calc(100svh - 72px)); padding-block: 2rem; }
+  .inner .grid { min-height: 440px; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .inner h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+  .lead { margin-top: 1.25rem; font-size: 1.2rem; color: var(--muted); max-width: 46ch; }
+  ul { margin-top: 1.5rem; display: grid; gap: .6rem; }
+  li { display: flex; align-items: center; gap: .75rem; font-weight: 500; }
+  li :global(svg) { color: var(--violet); }
+  .btn { margin-top: 2rem; }
+  .crumb { display: inline-flex; gap: .6rem; margin-top: 2rem; padding: .7rem 1.1rem; background: var(--white); border-radius: 4px; box-shadow: 0 1px 0 var(--line); font-size: .95rem; }
+  .crumb span:last-child { color: var(--muted); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; min-height: 0; } }
+</style>

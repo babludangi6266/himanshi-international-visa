@@ -1,0 +1,10 @@
+---
+// A cover-fitted photo that fills its parent. Renders nothing if the file is missing.
+import { Image } from 'astro:assets';
+import { photo, caption } from '../../data/media.js';
+const { slug, n = 1, sizes = '100vw', priority = false, alt } = Astro.props;
+const src = photo(slug, n);
+const widths = src && [480, 800, 1200, 1920].filter((w) => w < src.width).concat(Math.min(src.width, 1920));
+---
+{src && <Image src={src} alt={alt ?? caption(slug, n)} widths={widths} sizes={sizes} format="webp" quality={72}
+  loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} class="fill" />}

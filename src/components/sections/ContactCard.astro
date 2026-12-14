@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { site, telLink } from '../../config/site.js';
+const a = site.address;
+const fullAddress = `${a.street}, ${a.city}, ${a.region} ${a.postal}`;
+const host = new URL(site.url).host;
+const rows = [
+  ['person', 'Contact person', site.contactName],
+  ['pin', 'Address', fullAddress, site.mapUrl, true],
+  ['phone', 'Phone / WhatsApp', site.phone, telLink],
+  ['mail', 'Email', site.email, `mailto:${site.email}`],
+  ['globe', 'Website', host, site.url],
+  ['clock', 'Office hours', site.hours],
+];
+---
+<section class="section">
+  <div class="wrap card">
+    <div class="info">
+      <h2>Contact us</h2>
+      <p class="lead">Have questions about visas, studying abroad or working overseas? Our consultants are here to help.</p>
+      <dl>
+        {rows.map(([icon, label, value, href, external]) => (
+          <div><dt><Icon name={icon} size={20} />{label}:</dt><dd>{href ? <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{value}</a> : value}</dd></div>
+        ))}
+      </dl>
+      {(site.instagram || site.facebook) && (
+        <div class="social"><h3>Follow us on social media</h3>
+          <p>Stay updated with visa news, study abroad updates and events.</p>
+          <ul>
+            {site.instagram && <li><a href={site.instagram} rel="noopener" target="_blank"><Icon name="instagram" size={20} />Instagram</a></li>}
+            {site.facebook && <li><a href={site.facebook} rel="noopener" target="_blank"><Icon name="facebook" size={20} />Facebook</a></li>}
+          </ul>
+        </div>
+      )}
+      <a class="visit" href="/contact/#enquiry">Visit us and start your journey today</a>
+    </div>
+    <iframe title={`Map of ${site.name}`} src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+<style>
+  .card { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--white); border-radius: 22px; box-shadow: 0 30px 60px -40px #3a0840; padding: 0; }
+  .info { padding: clamp(1.5rem, 4vw, 3.5rem); }
+  .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); }
+  dl { display: grid; gap: 1.2rem; margin-top: 2rem; }
+  dt { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.1rem; }
+  dt :global(svg) { color: var(--violet); }
+  dd { padding-left: 1.9rem; color: var(--muted); overflow-wrap: anywhere; }
+  dd a:hover { color: var(--violet); text-decoration: underline; }
+  .social { margin-top: 2rem; }
+  .social h3 { font-size: 1.1rem; }
+  .social p { color: var(--muted); margin-block: .3rem .8rem; }
+  .social ul { display: flex; gap: 1.5rem; }
+  .social a { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
+  .social a :global(svg) { color: var(--violet); }
+  .visit { display: block; margin-top: 2rem; padding: 1.2rem; text-align: center; font-weight: 600; background: #f4e3f5; color: var(--violet); border-radius: 12px; text-decoration: none; }
+  .visit:hover { background: var(--violet); color: var(--white); }
+  iframe { width: 100%; height: 100%; min-height: 420px; border: 0; background: var(--mist); }
+  @media (max-width: 900px) { .card { grid-template-columns: 1fr; } iframe { min-height: 320px; } }
+</style>

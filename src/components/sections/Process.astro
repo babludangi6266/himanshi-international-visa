@@ -1,0 +1,38 @@
+---
+import { steps } from '../../data/visas.js';
+import ScrollReveal from '../motion/ScrollReveal.tsx';
+---
+<section class="section process">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>How your application moves</h2>
+        <p class="sub">Four clear steps from first enquiry to final visa decision.</p>
+      </div>
+    </div>
+    <ScrollReveal client:visible>
+      <ol>
+        {steps.map(([t, d], i) => (
+          <li>
+            <span class="step-num">0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </ScrollReveal>
+  </div>
+</section>
+<style>
+  .process { background: linear-gradient(180deg, #f8f5fa 0%, #f1eaf4 100%); }
+  .section-head { margin-bottom: 2rem; }
+  .sub { margin-top: .5rem; color: var(--muted); font-size: 1.05rem; }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; list-style: none; }
+  li { display: flex; flex-direction: column; padding: 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: 16px; border-top: 4px solid var(--violet); box-shadow: 0 14px 30px -20px #3a084044; transition: transform .2s, box-shadow .2s; }
+  li:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -20px #3a084066; }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: fit-content; padding: .28rem .7rem; border-radius: 999px; background: #f4e3f5; color: var(--violet); font: 800 .88rem var(--display); margin-bottom: 1rem; }
+  h3 { font-size: 1.22rem; margin-bottom: .5rem; }
+  p { color: var(--muted); font-size: .96rem; line-height: 1.55; }
+  @media (max-width: 960px) { ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { ol { grid-template-columns: 1fr; } }
+</style>

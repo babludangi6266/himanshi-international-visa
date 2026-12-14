@@ -1,0 +1,14 @@
+---
+import ProcessFlight from '../motion/ProcessFlight.tsx';
+import { process } from '../../data/home.js';
+---
+<section class="section">
+  <div class="wrap">
+    <h2>The process of moving abroad</h2>
+    <ProcessFlight client:visible steps={process} />
+  </div>
+</section>
+<style>
+  section { background: #f4eef6; text-align: center; }
+  h2 { margin-bottom: 2rem; margin-inline: auto; }
+</style>

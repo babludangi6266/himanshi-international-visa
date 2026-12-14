@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import DestinationCards from '../../components/sections/DestinationCards.astro';
+import ParallaxMedia from '../../components/motion/ParallaxMedia.tsx';
+import ScrollReveal from '../../components/motion/ScrollReveal.tsx';
+import { destinations } from '../../data/destinations.js';
+import { responsive } from '../../data/media.js';
+
+const cornerImg = await responsive('australia', 1, [800, 1400]);
+---
+<Base title="Visa Destinations | Himanshi International" description="Visa help for the USA, Canada, Japan, United Kingdom, Australia, Germany, Italy, New Zealand, UAE and Singapore.">
+  <section class="corner-hero">
+    {cornerImg && (
+      <div class="corner-hero-media" aria-hidden="true">
+        <ParallaxMedia client:load src={cornerImg.src} srcSet={cornerImg.srcSet} sizes="(max-width: 900px) 100vw, 60vw" alt="" eager />
+      </div>
+    )}
+    <div class="wrap corner-hero-inner">
+      <div class="corner-hero-copy">
+        <nav class="corner-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Destinations</span></nav>
+        <h1>Visa destinations</h1>
+        <p class="lead">Your plan to study, work or settle abroad starts with the right country. See what each destination offers and what to keep ready.</p>
+        <div class="quick-links" aria-label="Popular destinations">
+          {destinations.slice(0, 6).map((d) => (
+            <a href={`/destinations/${d.slug}/`}>
+              <img src={`/flags/${d.flag}.svg`} alt="" width="20" height="20" />
+              <span>{d.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sr">All destinations</h2>
+      <ScrollReveal client:visible>
+        <DestinationCards />
+      </ScrollReveal>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
+  .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+  .quick-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.75rem; max-width: 540px; }
+  .quick-links a { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; background: #fffffff2; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .92rem; font-weight: 600; backdrop-filter: blur(6px); transition: border-color .2s, transform .2s; }
+  .quick-links a:hover { border-color: var(--violet); transform: translateY(-2px); }
+  .quick-links img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+</style>

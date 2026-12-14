@@ -1,0 +1,14 @@
+---
+import Photo from './Photo.astro';
+const { slug, n = 1, title, text } = Astro.props;
+---
+<div class="hero">
+  <div class="bg"><Photo slug={slug} n={n} alt="" priority /></div>
+  <div class="wrap"><slot name="top" /><h1>{title}</h1>{text && <p>{text}</p>}<slot /></div>
+</div>
+<style>
+  .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(72vh, 640px); padding-block: 4rem 3.5rem; background: var(--black); color: var(--white); }
+  .bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#08090b40, #08090bd9 85%); }
+  p { margin-top: 1.2rem; font-size: 1.15rem; }
+</style>

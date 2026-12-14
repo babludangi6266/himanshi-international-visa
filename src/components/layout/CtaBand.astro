@@ -1,0 +1,21 @@
+---
+import Icon from '../sections/Icon.astro';
+import { site, telLink } from '../../config/site.js';
+---
+<section class="cta">
+  <div class="wrap">
+    <h2>Do you have questions or want more information? Contact us now</h2>
+    <p class="row">
+      <a href={telLink}><span class="ic"><Icon name="phone" /></span>{site.phone}</a>
+      <a href={`mailto:${site.email}`}><span class="ic"><Icon name="mail" /></span>{site.email}</a>
+    </p>
+  </div>
+</section>
+<style>
+  .cta { padding-block: 3rem; background: #eef1f4; }
+  h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); max-width: 40ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 1.75rem; max-width: none; }
+  a { display: flex; align-items: center; gap: .9rem; text-decoration: none; font: 700 clamp(1.4rem, 3vw, 2.2rem) var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .ic { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--white); color: var(--violet); box-shadow: 0 6px 18px -8px #3a0840; }
+  a:hover { color: var(--violet); }
+</style>

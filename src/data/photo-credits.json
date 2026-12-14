@@ -1,0 +1,247 @@
+{
+  "plane-1": {
+    "caption": "Aircraft wing at sunset",
+    "author": "Raffaello Tesi aka Rutja76",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Plane_wing_at_sunset.jpg"
+  },
+  "plane-2": {
+    "caption": "Wing above the clouds",
+    "author": "Kgbo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabin_window_view_of_clouds_%26_aircraft_wing_over_Queensland.jpg"
+  },
+  "about-1": {
+    "caption": "Passport and travel documents",
+    "author": "Cytis",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Passport-flag-travel-visa-2642170.jpg"
+  },
+  "about-2": {
+    "caption": "Departures board",
+    "author": "Tiia Monto",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Departure_board_at_Geneva_Airport.jpg"
+  },
+  "about-3": {
+    "caption": "Airport departures",
+    "author": "Kgbo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brisbane_Airport_Domestic_Terminal_flights_departures_board,_June_2022.jpg"
+  },
+  "canada-1": {
+    "caption": "Toronto and the CN Tower",
+    "author": "Jchmrt",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto-CN-tower-and-Canadian-flag-skyline.jpg"
+  },
+  "canada-2": {
+    "caption": "Moraine Lake, Banff",
+    "author": "Viktor Birkus https://viktor-birkus.pixels.com[1]",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_above_on_Moraine_Lake,_Alberta,_Canada,_Banff_National_Park.jpg"
+  },
+  "canada-3": {
+    "caption": "Toronto skyline",
+    "author": "Taxiarchos228",
+    "licence": "FAL",
+    "licenceUrl": "http://artlibre.org/licence/lal/en",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Skyline10.jpg"
+  },
+  "united-kingdom-1": {
+    "caption": "Tower Bridge, London",
+    "author": "Andrew McMillan",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_bridge_London.jpg"
+  },
+  "united-kingdom-2": {
+    "caption": "Westminster, London",
+    "author": "Ackinbj",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_Palace_of_Westminster.jpg"
+  },
+  "australia-1": {
+    "caption": "Sydney Opera House",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Opera_House_--_2019_--_2280.jpg"
+  },
+  "australia-2": {
+    "caption": "Opera House, Sydney",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Opera_House_--_2019_--_3054.jpg"
+  },
+  "australia-3": {
+    "caption": "Sydney Harbour",
+    "author": "Thomas Schoch",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Australia.jpg"
+  },
+  "united-states-1": {
+    "caption": "Statue of Liberty",
+    "author": "Frédéric Auguste Bartholdi",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_2001.jpg"
+  },
+  "united-states-2": {
+    "caption": "Manhattan skyline",
+    "author": "Arribas91",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhattan_Skyline_from_Brooklyn_Bridge_Park.jpg"
+  },
+  "united-states-3": {
+    "caption": "Brooklyn Bridge at night",
+    "author": "Mikin24seven",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_at_Night_with_Manhattan_Skyline.jpg"
+  },
+  "germany-1": {
+    "caption": "Brandenburg Gate, Berlin",
+    "author": "Norbert Nagel",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_-_Brandenburger_Tor_-_Berlin_-_Germany_-_01.jpg"
+  },
+  "germany-2": {
+    "caption": "Neuschwanstein Castle, Bavaria",
+    "author": "Hedwig Storch",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_6862.jpg"
+  },
+  "germany-3": {
+    "caption": "Brandenburg Gate",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin,_Brandenburger_Tor_--_2019_--_6331.jpg"
+  },
+  "new-zealand-1": {
+    "caption": "Auckland skyline",
+    "author": "Tomwsulcer",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Auckland_NZ_city_skyline.jpg"
+  },
+  "new-zealand-3": {
+    "caption": "Sky Tower, Auckland",
+    "author": "Trumpkinius (talk) (Uploads)",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Auckland_sky_tower_at_night.JPG"
+  },
+  "united-arab-emirates-1": {
+    "caption": "Burj Khalifa at sunset",
+    "author": "ECWiki1",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Dubai,_UAE_at_Sunset_001_by_Eric_Chamchoum.jpg"
+  },
+  "united-arab-emirates-2": {
+    "caption": "Downtown Dubai",
+    "author": "Andrew Moore from Johannesburg, South Africa",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Dubai.Burj_Khalifa.jpg"
+  },
+  "united-arab-emirates-3": {
+    "caption": "Dubai skyline",
+    "author": "Tim Reckmann from Hamm, Deutschland",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg"
+  },
+  "singapore-1": {
+    "caption": "Gardens by the Bay",
+    "author": "Danijel Mihajlovic",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_from_Gardens_By_The_Bay.jpg"
+  },
+  "singapore-2": {
+    "caption": "Merlion and Marina Bay",
+    "author": "mroach from Malmö, Sweden.",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Merlion-MarinaBaySands-Singapore-20100519.jpg"
+  },
+  "singapore-3": {
+    "caption": "Marina Bay Sands",
+    "author": "Ank Kumar",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_view_from_Merlion_Park,_Singapore_(Ank_Kumar)_05.jpg"
+  },
+  "japan-1": {
+    "caption": "Chureito Pagoda and Mount Fuji",
+    "author": "Manishprabhune",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji.jpg"
+  },
+  "japan-2": {
+    "caption": "Chureito Pagoda",
+    "author": "Manish Prabhune",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda.jpg"
+  },
+  "japan-3": {
+    "caption": "Mount Fuji",
+    "author": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_20241022.jpg"
+  },
+  "italy-2": {
+    "caption": "Colosseum",
+    "author": "by Senior Airman Alex Wieman",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Colosseum_Rome.jpg"
+  },
+  "italy-3": {
+    "caption": "Rome",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg"
+  },
+  "united-kingdom-3": {
+    "caption": "Tower Bridge",
+    "author": "Anne Dirkse (www.annedirkse.com)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:London_Tower_Bridge,_London,_England.jpg"
+  },
+  "new-zealand-2": {
+    "caption": "Auckland harbour",
+    "author": "Chiara Coetzee",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Auckland_skyline_from_Viaduct_Harbour.jpg"
+  },
+  "italy-1": {
+    "caption": "The Colosseum, Rome",
+    "author": "Sam valadi",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colosseum_-_Rome_-_Italy_(16800139540).jpg"
+  }
+}

@@ -1,0 +1,68 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/BaseLayout.astro';
+import VisaList from '../components/sections/VisaList.astro';
+import Process from '../components/sections/Process.astro';
+import Faq from '../components/sections/Faq.astro';
+import ParallaxMedia from '../components/motion/ParallaxMedia.tsx';
+import { visaTypes } from '../data/visas.js';
+import heroSrc from '../assets/travel/about-arrival.jpg';
+
+const widths = [800, 1400];
+const imgs = await Promise.all(widths.map((w) => getImage({ src: heroSrc, width: w, format: 'webp', quality: 80 })));
+const cornerImg = {
+  src: imgs.at(-1)!.src,
+  srcSet: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', '),
+};
+---
+<Base title="Visa Services: Student, Work, Tourist, Family and PR | Himanshi International" description="Student, work, tourist, business, family and permanent residency visa assistance with eligibility checks and document review.">
+  <section class="corner-hero visas-hero">
+    <div class="corner-hero-media" aria-hidden="true">
+      <ParallaxMedia client:load src={cornerImg.src} srcSet={cornerImg.srcSet} sizes="(max-width: 900px) 100vw, 60vw" alt="" eager />
+    </div>
+    <div class="wrap corner-hero-inner">
+      <div class="corner-hero-copy">
+        <nav class="corner-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Visa services</span></nav>
+        <h1>Visa services</h1>
+        <p class="lead">From the first eligibility check to the day the decision arrives.</p>
+        <div class="quick-visas" aria-label="Visa categories">
+          {visaTypes.map((v) => (
+            <a href={`/contact/?visa=${encodeURIComponent(v.name)}#enquiry`}>{v.title}</a>
+          ))}
+        </div>
+        <div class="actions">
+          <a class="btn" href="#visa-types">Explore visa types</a>
+          <a class="btn btn-line" href="/contact/#enquiry">Free enquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visa-types">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Visa types</h2>
+          <p class="sub">Choose a route to see how we prepare your file, or jump straight to a WhatsApp enquiry.</p>
+        </div>
+      </div>
+      <VisaList />
+    </div>
+  </section>
+
+  <Process />
+  <Faq />
+</Base>
+
+<style>
+  .visas-hero :global(.corner-hero-media img) { object-position: 42% 20%; }
+  h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
+  .lead { margin-top: 1rem; font-size: 1.18rem; color: var(--muted); max-width: 46ch; }
+  .quick-visas { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; max-width: 520px; }
+  .quick-visas a { display: inline-flex; align-items: center; padding: .46rem .88rem; background: #fffffff2; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 600; text-decoration: none; backdrop-filter: blur(6px); transition: border-color .2s, transform .2s; }
+  .quick-visas a:hover { border-color: var(--violet); transform: translateY(-2px); color: var(--violet); }
+  .btn-line { border-color: var(--black); color: var(--black); background: #fffffff0; }
+  .btn-line:hover { background: var(--black); color: var(--white); }
+  .section-head { margin-bottom: 2rem; }
+  .sub { margin-top: .5rem; color: var(--muted); font-size: 1.05rem; }
+</style>

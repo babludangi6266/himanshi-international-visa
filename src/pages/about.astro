@@ -1,0 +1,150 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/BaseLayout.astro';
+import Stats from '../components/sections/Stats.astro';
+import CountryStrip from '../components/sections/CountryStrip.astro';
+import ContactCard from '../components/sections/ContactCard.astro';
+import ParallaxMedia from '../components/motion/ParallaxMedia.tsx';
+import ScrollReveal from '../components/motion/ScrollReveal.tsx';
+import Icon from '../components/sections/Icon.astro';
+import heroAirportSrc from '../assets/travel/hero-airport.jpg';
+import arrivalSrc from '../assets/travel/about-arrival.jpg';
+import journeySrc from '../assets/travel/about-journey.jpg';
+import prepSrc from '../assets/travel/about-prep.jpg';
+
+const toResponsive = async (src: ImageMetadata, widths: number[], alt: string) => {
+  const imgs = await Promise.all(widths.map((w) => getImage({ src, width: w, format: 'webp', quality: 80 })));
+  return {
+    src: imgs.at(-1)!.src,
+    srcSet: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', '),
+    alt,
+  };
+};
+
+const [cornerImg, bannerImg, missionImg, serviceImg] = await Promise.all([
+  toResponsive(heroAirportSrc, [800, 1400], 'Two international travelers walking together through a sunlit modern airport terminal'),
+  toResponsive(arrivalSrc, [800, 1400], 'Young travelers with luggage arriving at a bright international airport terminal'),
+  toResponsive(journeySrc, [560, 960], 'Students and professionals walking side by side inside a bright airport concourse'),
+  toResponsive(prepSrc, [560, 960], 'Visa consultant and applicant reviewing passports and travel plans together'),
+]);
+
+const pillars = [
+  ['Clear fees upfront', 'Explained before you start'],
+  ['Eligibility first', 'Only routes that truly fit'],
+  ['Steady follow-up', 'Tracked until decision'],
+];
+---
+<Base title="About Us | Himanshi International" description="Himanshi International is a visa consultancy helping applicants prepare complete, honest applications for study, work and travel abroad.">
+  <section class="about-hero">
+    <div class="about-hero-media" aria-hidden="true">
+      <ParallaxMedia client:load src={cornerImg.src} srcSet={cornerImg.srcSet} sizes="(max-width: 900px) 100vw, 62vw" alt="" eager />
+    </div>
+    <div class="wrap about-hero-inner">
+      <div class="about-hero-copy">
+        <nav class="corner-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
+        <h1>About Himanshi International</h1>
+        <p class="lead">We believe everyone deserves a fair chance at an international future. We guide students, workers and families through visas with clear advice, complete documents and steady follow-up.</p>
+        <ul class="pillars">
+          {pillars.map(([title, sub]) => (
+            <li>
+              <span class="ic"><Icon name="check" size={16} /></span>
+              <div><strong>{title}</strong><span>{sub}</span></div>
+            </li>
+          ))}
+        </ul>
+        <div class="actions">
+          <a class="btn" href="/contact/#enquiry">Start a free enquiry</a>
+          <a class="btn btn-line" href="/visas/">Explore visa types</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Stats />
+
+  <section class="section">
+    <div class="wrap">
+      <ScrollReveal client:visible>
+        <div class="two">
+          <h2>Committed to your visa success<span>About us</span></h2>
+          <p>We keep visa help affordable and easy to understand. Our fees are explained before you start, so cost never comes as a surprise.</p>
+        </div>
+        <div class="banner">
+          <ParallaxMedia client:visible src={bannerImg.src} srcSet={bannerImg.srcSet} sizes="(max-width: 1200px) 95vw, 1180px" alt={bannerImg.alt} />
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <ScrollReveal client:visible>
+        <div class="row">
+          <div>
+            <h2>Guiding your path with our immigration mission<span>Our mission</span></h2>
+            <p>Our mission is to bring families together, open doors to education and work abroad, and make every step of the visa process easier to understand. Your plans are our focus.</p>
+          </div>
+          <div class="pic">
+            <ParallaxMedia client:visible src={missionImg.src} srcSet={missionImg.srcSet} sizes="(max-width: 900px) 95vw, 560px" alt={missionImg.alt} />
+          </div>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ScrollReveal client:visible>
+        <div class="row flip">
+          <div class="pic">
+            <ParallaxMedia client:visible src={serviceImg.src} srcSet={serviceImg.srcSet} sizes="(max-width: 900px) 95vw, 560px" alt={serviceImg.alt} />
+          </div>
+          <div>
+            <h2>How we work with you<span>Our service</span></h2>
+            <p>We start by understanding your situation, then recommend only the routes that fit it. We prepare each file carefully and stay in touch until your decision arrives.</p>
+          </div>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <CountryStrip />
+  <ContactCard />
+</Base>
+
+<style>
+  .about-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f7f4f9 100%); border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .about-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: min(62%, 860px); pointer-events: none; z-index: 0; -webkit-mask-image: radial-gradient(ellipse 96% 114% at 80% 44%, #000 34%, rgba(0, 0, 0, .74) 56%, rgba(0, 0, 0, .2) 78%, transparent 96%); mask-image: radial-gradient(ellipse 96% 114% at 80% 44%, #000 34%, rgba(0, 0, 0, .74) 56%, rgba(0, 0, 0, .2) 78%, transparent 96%); }
+  .about-hero-media :global(img) { object-position: 44% 20%; filter: brightness(1.04) saturate(1.05); }
+  .about-hero-inner { position: relative; z-index: 1; }
+  .about-hero-copy { max-width: 54ch; }
+
+  h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
+  .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); max-width: 46ch; }
+  .pillars { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .pillars li { display: flex; align-items: center; gap: .6rem; padding: .6rem .95rem; background: #fffffff2; border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(6px); }
+  .pillars .ic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f4e3f5; color: var(--violet); }
+  .pillars strong { display: block; font: 700 .95rem/1.1 var(--display); }
+  .pillars span { display: block; font-size: .82rem; color: var(--muted); margin-top: .1rem; }
+  .btn-line { border-color: var(--black); color: var(--black); background: #fffffff0; }
+  .btn-line:hover { background: var(--black); color: var(--white); }
+
+  h2 span { display: block; color: #9a959e; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 4rem; align-items: center; margin-bottom: 2rem; }
+  .section p { color: var(--muted); font-size: 1.1rem; }
+  .banner, .pic { position: relative; overflow: hidden; border-radius: 18px; background: var(--mist); }
+  .banner { aspect-ratio: 16 / 8.2; }
+  .pic { aspect-ratio: 4 / 3; }
+  .banner :global(img), .pic :global(img) { object-position: center 20%; }
+  .alt { background: var(--mist); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: center; }
+  .row p { margin-top: 1.25rem; }
+  .flip .pic { order: 0; }
+
+  @media (max-width: 920px) {
+    .about-hero { padding-bottom: clamp(10rem, 32vw, 15rem); }
+    .about-hero-media { top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(13rem, 46vw, 18rem); -webkit-mask-image: radial-gradient(ellipse 105% 96% at 62% 86%, #000 30%, rgba(0, 0, 0, .62) 56%, transparent 90%); mask-image: radial-gradient(ellipse 105% 96% at 62% 86%, #000 30%, rgba(0, 0, 0, .62) 56%, transparent 90%); }
+    .two, .row { grid-template-columns: 1fr; }
+    .banner { aspect-ratio: 4 / 3; }
+  }
+</style>

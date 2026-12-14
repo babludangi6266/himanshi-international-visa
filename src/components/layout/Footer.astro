@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { site, waLink, telLink } from '../../config/site.js';
+import { destinations } from '../../data/destinations.js';
+import FooterMotion from '../motion/FooterMotion.tsx';
+import logo from '../../assets/photos/logo.png';
+const a = site.address;
+const fullAddress = `${a.street}, ${a.city}, ${a.region} ${a.postal}`;
+---
+<footer>
+  <FooterMotion client:visible />
+  <div class="wrap cols">
+    <div class="brand">
+      <a href="/" class="brand-lockup">
+        <Image src={logo} alt="" height={82} class="logo-img" loading="lazy" />
+        <h2>{site.name}</h2>
+      </a>
+      <p>Clear, honest visa guidance for study, work, travel and family applications worldwide.</p>
+    </div>
+    <nav aria-label="Destinations">
+      <h3>Destinations</h3>
+      <ul class="dest-list">{destinations.slice(0, 6).map((d) => <li><a href={`/destinations/${d.slug}/`}>{d.name}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Company">
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/visas/">Visa Services</a></li>
+        <li><a href="/destinations/">Destinations</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <address>
+      <h3>Reach us</h3>
+      <strong>{site.contactName}</strong>
+      <div class="reach-links">
+        <a href={telLink}>{site.phone}</a> · <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span class="addr-line">{fullAddress}</span>
+      <a href={site.mapUrl} target="_blank" rel="noopener" class="map-link">View location on Google Maps</a>
+    </address>
+  </div>
+  <div class="wrap legal">
+    <p>{site.name} is a private consultancy and is not part of any government or embassy.</p>
+    <p>© {new Date().getFullYear()} {site.name}. <a href="/photo-credits/">Photo credits</a></p>
+  </div>
+</footer>
+<style>
+  footer { position: relative; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf6 100%); color: var(--black); border-top: 1px solid var(--line); padding-block: 2rem 2.25rem; font-size: .92rem; }
+  .wrap { position: relative; z-index: 1; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr .9fr 1.3fr; gap: 1.5rem 2rem; align-items: start; }
+  .brand-lockup { display: inline-flex; align-items: center; gap: .7rem; margin-bottom: .5rem; text-decoration: none; }
+  .logo-img { height: 82px; width: auto; object-fit: contain; mix-blend-mode: multiply; display: block; }
+  .brand-lockup h2 { color: var(--black); font-size: 1.25rem; margin: 0; }
+  .brand p { color: var(--muted); max-width: 30ch; line-height: 1.45; font-size: .9rem; }
+  h3 { color: var(--black); font-size: .98rem; margin-bottom: .55rem; }
+  ul { display: grid; gap: .25rem; }
+  .dest-list { grid-template-columns: 1fr 1fr; gap: .25rem .75rem; }
+  address { font-style: normal; overflow-wrap: anywhere; display: grid; gap: .25rem; color: var(--muted); }
+  address strong { color: var(--black); font: 700 .95rem var(--display); }
+  .reach-links { color: var(--muted); }
+  .addr-line { font-size: .86rem; line-height: 1.4; color: var(--muted); }
+  .map-link { color: var(--violet); font-weight: 600; margin-top: .15rem; }
+  a { text-decoration: none; color: var(--muted); transition: color .15s; }
+  a:hover { text-decoration: underline; color: var(--violet); }
+  .legal { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+  :global(.footer-fx) { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  :global(.footer-glow) { position: absolute; border-radius: 50%; filter: blur(56px); }
+  :global(.footer-glow-violet) { width: 320px; height: 320px; left: -6%; top: -35%; background: radial-gradient(circle, #a000a81a 0%, transparent 70%); }
+  :global(.footer-glow-gold) { width: 280px; height: 280px; right: -4%; bottom: -35%; background: radial-gradient(circle, #e3b66026 0%, transparent 70%); }
+
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } .cols > :first-child, address { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { footer { padding-bottom: 4.75rem; } .logo-img { height: 64px; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import NationTabs from '../motion/NationTabs.tsx';
+import ScrollReveal from '../motion/ScrollReveal.tsx';
+import { regions } from '../../data/countries.js';
+---
+<section class="section">
+  <div class="wrap">
+    <ScrollReveal client:visible>
+      <div class="section-head">
+        <h2>Make your choice for the preferred nation</h2>
+        <p>Choosing the right destination shapes your career and your life abroad. Pick a region to see where we can help.</p>
+      </div>
+      <NationTabs client:visible regions={regions} />
+    </ScrollReveal>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { getImage } from 'astro:assets';
+import CountUp from '../motion/CountUp.tsx';
+import FlyBy from '../motion/FlyBy.tsx';
+import SuccessShowcase from '../motion/SuccessShowcase.tsx';
+import Icon from './Icon.astro';
+import { stats } from '../../data/stats.js';
+import successImg from '../../assets/success-visa.jpg';
+
+const icons = ['person', 'globe', 'clock', 'check'];
+const widths = [480, 760];
+const optimized = await Promise.all(widths.map((w) => getImage({ src: successImg, width: w, format: 'webp', quality: 78 })));
+const showcase = {
+  src: optimized.at(-1)!.src,
+  srcSet: optimized.map((im, i) => `${im.src} ${widths[i]}w`).join(', '),
+  alt: 'Open passport with visa approval stamp, boarding pass, fountain pen, and miniature airplane on a world map',
+};
+---
+<section class="section stats">
+  <FlyBy client:visible />
+  <div class="wrap stats-layout">
+    <div class="stats-main">
+      <h2>Discovering our biggest successes</h2>
+      <p class="sub">The work behind every approved application</p>
+      <ul>
+        {stats.map((s, i) => (
+          <li class={s.tone}>
+            <span class="ic"><Icon name={icons[i]} size={24} /></span>
+            <div><strong><CountUp client:visible value={s.value} suffix={s.suffix} /></strong><span>{s.label}</span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="stats-visual">
+      <SuccessShowcase client:visible src={showcase.src} srcSet={showcase.srcSet} alt={showcase.alt} />
+    </div>
+  </div>
+</section>
+<style>
+  .stats { position: relative; background: linear-gradient(135deg, var(--mist) 0%, #f1e8f5 100%); overflow: hidden; }
+  .stats-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem 3rem; align-items: center; }
+  .sub { font: 600 clamp(1.15rem, 2.2vw, 1.5rem) var(--display); color: var(--muted); margin-top: .5rem; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  li { display: flex; align-items: center; gap: 1.1rem; padding: 1.5rem; background: var(--white); border-radius: 14px; border: 1px solid var(--line); border-left: 5px solid var(--c); box-shadow: 0 20px 40px -30px #3a0840; transition: transform .2s, box-shadow .2s; }
+  li:hover { transform: translateY(-2px); box-shadow: 0 24px 44px -26px #3a084066; }
+  .orange { --c: #f08a5d; } .blue { --c: #4a90e2; } .green { --c: #2bb98b; } .yellow { --c: #f2b705; }
+  .ic { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 50%; color: var(--c); background: color-mix(in srgb, var(--c) 14%, white); }
+  strong { display: block; font: 800 clamp(1.85rem, 3.4vw, 2.6rem) / 1 var(--display); }
+  div span { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 920px) { .stats-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { ul { grid-template-columns: 1fr; } li { padding: 1.25rem; } }
+</style>

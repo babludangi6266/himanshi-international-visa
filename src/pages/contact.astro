@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/BaseLayout.astro';
+import ContactCard from '../components/sections/ContactCard.astro';
+import EnquiryForm from '../components/sections/EnquiryForm.astro';
+import ParallaxMedia from '../components/motion/ParallaxMedia.tsx';
+import ScrollReveal from '../components/motion/ScrollReveal.tsx';
+import Icon from '../components/sections/Icon.astro';
+import { site, telLink, waLink } from '../config/site.js';
+import contactHeroSrc from '../assets/travel/about-prep.jpg';
+
+const widths = [800, 1400];
+const imgs = await Promise.all(widths.map((w) => getImage({ src: contactHeroSrc, width: w, format: 'webp', quality: 78 })));
+const skyPhoto = {
+  src: imgs.at(-1)!.src,
+  srcSet: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', '),
+};
+---
+<Base title="Contact Us | Himanshi International" description="Call, WhatsApp or send an enquiry to Himanshi International visa consultants.">
+  <section class="corner-hero">
+    {skyPhoto && (
+      <div class="corner-hero-media" aria-hidden="true">
+        <ParallaxMedia client:load src={skyPhoto.src} srcSet={skyPhoto.srcSet} sizes="(max-width: 900px) 100vw, 60vw" alt="" eager />
+      </div>
+    )}
+    <div class="wrap corner-hero-inner">
+      <div class="corner-hero-copy">
+        <nav class="corner-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+        <h1>Talk to our visa team</h1>
+        <p class="lead">Have questions about student, work, tourist, or family visas? Reach us directly by phone, WhatsApp, email, or visit our office for clear guidance.</p>
+        <div class="quick-meta">
+          <a href={telLink}><Icon name="phone" size={16} />{site.phone}</a>
+          <span><Icon name="clock" size={16} />{site.hours}</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#enquiry">Start an enquiry</a>
+          <a class="btn btn-line" href={waLink()} target="_blank" rel="noopener">WhatsApp chat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ScrollReveal client:visible>
+    <ContactCard />
+  </ScrollReveal>
+  <EnquiryForm />
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); }
+  .lead { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); max-width: 48ch; }
+  .quick-meta { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.4rem; }
+  .quick-meta a, .quick-meta span { display: inline-flex; align-items: center; gap: .45rem; padding: .48rem .9rem; border-radius: 999px; background: #fffffff2; border: 1px solid var(--line); font-size: .92rem; font-weight: 600; text-decoration: none; backdrop-filter: blur(6px); }
+  .quick-meta :global(svg) { color: var(--violet); }
+  .quick-meta a:hover { border-color: var(--violet); }
+  .btn-line { border-color: var(--black); color: var(--black); background: #fffffff0; }
+  .btn-line:hover { background: var(--black); color: var(--white); }
+</style>
