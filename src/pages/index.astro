@@ -7,8 +7,24 @@ import CountryStrip from '../components/sections/CountryStrip.astro';
 import Stats from '../components/sections/Stats.astro';
 import NationSection from '../components/sections/NationSection.astro';
 import EnquiryForm from '../components/sections/EnquiryForm.astro';
+import { site } from '../config/site.js';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+    inLanguage: 'en-IN',
+  },
+];
 ---
-<Base title="Himanshi International | Visa Consultants for Study, Work and Travel" description="Visa consultancy for student, work, tourist, business, family and PR applications to Canada, UK, Australia, USA, Germany, Japan, Italy and more. Enquire on WhatsApp.">
+<Base
+  title="Himanshi International | Visa Consultants in Soyat Kalan, MP for Study, Work & Travel"
+  description="Trusted visa consultancy in Soyat Kalan, Madhya Pradesh for student, work, tourist, business, family and PR visas to Canada, UK, Australia, USA, Germany, Japan, Italy and more."
+  keywords="Himanshi International, visa consultant Soyat Kalan, visa consultancy Madhya Pradesh, student visa, work visa, tourist visa, permanent residency, study abroad"
+  {schema}
+>
   <Hero variant="home" title="Your passport to global opportunities" text="Study, work or settle abroad with visa guidance that is clear, honest and handled with care."
     checks={['Expert visa guidance', 'Plans built around your profile', 'Tailored immigration solutions']}
     cta={['Start your journey today', '#enquiry']} picks={[['united-states', 1], ['united-kingdom', 2], ['australia', 1]]} />

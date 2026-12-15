@@ -15,6 +15,7 @@ export const site = {
   },
   mapUrl: 'https://maps.app.goo.gl/bX6SzyqXYs19ELtR8',
   mapQuery: '24.1888765,76.1727969',
+  geo: { lat: 24.1888765, lng: 76.1727969 },
   instagram: '',
   facebook: '',
   hours: 'Monday to Saturday, 10 am to 6 pm',

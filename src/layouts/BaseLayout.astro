@@ -10,13 +10,61 @@ import ContactBar from '../components/layout/ContactBar.astro';
 import SmoothScroll from '../components/motion/SmoothScroll.tsx';
 import { site } from '../config/site.js';
 
-const { title, description, schema = [], noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  keywords = 'visa consultant, student visa, work visa, tourist visa, permanent residency, immigration consultancy, Soyat Kalan, Madhya Pradesh, Himanshi International',
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og-image.png', Astro.site).href;
+const sameAs = [site.instagram, site.facebook].filter(Boolean);
+
 const business = {
-  '@context': 'https://schema.org', '@type': 'ProfessionalService',
-  name: site.name, url: site.url, telephone: site.phone, email: site.email, image,
-  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postal, addressCountry: site.address.country },
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image,
+  logo: image,
+  hasMap: site.mapUrl,
+  founder: { '@type': 'Person', name: site.contactName },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: site.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.geo.lat,
+    longitude: site.geo.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '10:00',
+      closes: '18:00',
+    },
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    telephone: site.phone,
+    email: site.email,
+    availableLanguage: ['English', 'Hindi'],
+    areaServed: 'IN',
+  },
+  areaServed: ['Soyat Kalan', 'Madhya Pradesh', 'India'],
+  ...(sameAs.length ? { sameAs } : {}),
 };
 ---
 <!doctype html>
@@ -26,17 +74,31 @@ const business = {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-  <meta name="theme-color" content="#08090b" />
+  {keywords && <meta name="keywords" content={keywords} />}
+  <meta name="author" content={site.name} />
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="geo.region" content="IN-MP" />
+  <meta name="geo.placename" content={`${site.address.city}, ${site.address.region}`} />
+  <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+  <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/og-image.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={image} />
+  <meta property="og:image:alt" content={`${site.name} — Visa Consultants for Study, Work and Travel`} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
   {[business, ...schema].map((s) => <script type="application/ld+json" is:inline set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
 </head>
 <body>

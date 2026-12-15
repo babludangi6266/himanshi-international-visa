@@ -1,0 +1,21 @@
+{
+  "name": "Himanshi International",
+  "short_name": "Himanshi Visa",
+  "description": "Visa consultants for student, work, tourist, business, family and permanent residency visas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#a000a8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Himanshi International
+
+> Visa consultancy in Soyat Kalan, Madhya Pradesh helping applicants prepare honest, complete visa applications for study, work, business, tourism, family reunification, and permanent residency.
+
+## Business Details
+- **Name**: Himanshi International
+- **Contact Person**: Hemraj Dangi
+- **Phone / WhatsApp**: +91 90392 97847
+- **Email**: himanshi.international96@gmail.com
+- **Address**: Ward No. 05, Bus Stand, 467/2, in front of Balaji Mandir, Soyat Kalan, Madhya Pradesh 465449, India
+- **Map**: https://maps.app.goo.gl/bX6SzyqXYs19ELtR8
+- **Hours**: Monday to Saturday, 10:00 AM to 6:00 PM
+
+## Key Pages
+- Home: /
+- Visa Services (Student, Work, Visitor, Business, Family, PR): /visas/
+- Destinations (USA, Canada, Japan, UK, Australia, Germany, Italy, New Zealand, UAE, Singapore): /destinations/
+- About Us: /about/
+- Contact & WhatsApp Enquiry: /contact/
+- Sitemap: /sitemap-index.xml
+
+## Disclaimer
+Himanshi International is a private consultancy and is not affiliated with any government or embassy. Final visa decisions are made solely by the relevant immigration authorities.

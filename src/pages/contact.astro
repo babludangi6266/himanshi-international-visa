@@ -15,8 +15,30 @@ const skyPhoto = {
   src: imgs.at(-1)!.src,
   srcSet: imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(', '),
 };
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Himanshi International',
+    url: new URL('/contact/', Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Contact', item: new URL('/contact/', Astro.site).href },
+    ],
+  },
+];
 ---
-<Base title="Contact Us | Himanshi International" description="Call, WhatsApp or send an enquiry to Himanshi International visa consultants.">
+<Base
+  title="Contact Us | Himanshi International"
+  description="Call +91 90392 97847, WhatsApp, email, or visit Himanshi International at Ward No. 05, Bus Stand, Soyat Kalan, Madhya Pradesh 465449."
+  keywords="contact Himanshi International, visa consultant phone Soyat Kalan, Hemraj Dangi contact, WhatsApp visa enquiry"
+  {schema}
+>
   <section class="corner-hero">
     {skyPhoto && (
       <div class="corner-hero-media" aria-hidden="true">

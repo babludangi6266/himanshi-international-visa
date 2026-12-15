@@ -5,6 +5,11 @@ import { site } from './src/config/site.js';
 
 export default defineConfig({
   site: site.url,
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.includes('/photo-credits'),
+    }),
+  ],
   build: { inlineStylesheets: 'always' },
 });

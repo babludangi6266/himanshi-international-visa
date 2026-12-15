@@ -33,8 +33,30 @@ const pillars = [
   ['Eligibility first', 'Only routes that truly fit'],
   ['Steady follow-up', 'Tracked until decision'],
 ];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Himanshi International',
+    url: new URL('/about/', Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'About Us', item: new URL('/about/', Astro.site).href },
+    ],
+  },
+];
 ---
-<Base title="About Us | Himanshi International" description="Himanshi International is a visa consultancy helping applicants prepare complete, honest applications for study, work and travel abroad.">
+<Base
+  title="About Us | Himanshi International"
+  description="Himanshi International is a visa consultancy helping applicants prepare complete, honest applications for study, work and travel abroad."
+  keywords="about Himanshi International, visa consultancy Soyat Kalan, Hemraj Dangi visa consultant, immigration mission"
+  {schema}
+>
   <section class="about-hero">
     <div class="about-hero-media" aria-hidden="true">
       <ParallaxMedia client:load src={cornerImg.src} srcSet={cornerImg.srcSet} sizes="(max-width: 900px) 100vw, 62vw" alt="" eager />
