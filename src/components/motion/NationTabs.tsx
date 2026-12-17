@@ -34,7 +34,7 @@ export default function NationTabs({ regions }: { regions: Record<string, Countr
             {regions[active].map((c) => (
               <motion.li key={c.name} variants={{ hide: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
                 <a href={c.href}>
-                  <img src={`/flags/${c.flag}.svg`} alt="" width="44" height="44" loading="lazy" />
+                  <img src={`/flags/${c.flag}.svg`} alt={`${c.name} flag`} width="44" height="44" loading="lazy" />
                   <span>{c.name}</span>
                 </a>
               </motion.li>

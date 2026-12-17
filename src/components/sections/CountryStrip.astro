@@ -5,7 +5,7 @@ const list = allCountries.slice(0, 24);
 <section class="strip" aria-label="Countries we help you reach">
   <p><span>Countries we help you reach</span></p>
   <div class="track">
-    <ul>{[...list, ...list].map((c, i) => <li aria-hidden={i >= list.length ? 'true' : undefined}><img src={`/flags/${c.flag}.svg`} alt="" width="40" height="40" loading="lazy" />{c.name}</li>)}</ul>
+    <ul>{[...list, ...list].map((c, i) => <li aria-hidden={i >= list.length ? 'true' : undefined}><img src={`/flags/${c.flag}.svg`} alt={`${c.name} flag`} width="40" height="40" loading="lazy" />{c.name}</li>)}</ul>
   </div>
 </section>
 <style>

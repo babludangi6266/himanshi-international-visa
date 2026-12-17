@@ -21,6 +21,7 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og-image.png', Astro.site).href;
 const logoUrl = new URL('/favicon-512.png', Astro.site).href;
+const updatedTime = new Date().toISOString();
 const sameAs = [site.instagram, site.facebook].filter(Boolean);
 
 const business = {
@@ -91,6 +92,7 @@ const business = {
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:type" content="website" />
+  <meta property="og:updated_time" content={updatedTime} />
   <meta property="og:site_name" content={site.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
