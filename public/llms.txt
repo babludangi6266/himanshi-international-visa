@@ -2,22 +2,35 @@
 
 > Visa consultancy in Soyat Kalan, Madhya Pradesh helping applicants prepare honest, complete visa applications for study, work, business, tourism, family reunification, and permanent residency.
 
-## Business Details
-- **Name**: Himanshi International
-- **Contact Person**: Hemraj Dangi
-- **Phone / WhatsApp**: +91 90392 97847
-- **Email**: himanshi.international96@gmail.com
-- **Address**: Ward No. 05, Bus Stand, 467/2, in front of Balaji Mandir, Soyat Kalan, Madhya Pradesh 465449, India
-- **Map**: https://maps.app.goo.gl/bX6SzyqXYs19ELtR8
-- **Hours**: Monday to Saturday, 10:00 AM to 6:00 PM
+Himanshi International is led by Hemraj Dangi and offers one-to-one eligibility checks, document review, scholarship guidance, and embassy interview preparation. It is a private consultancy and is not part of any government or embassy.
 
-## Key Pages
-- Home: /
-- Visa Services (Student, Work, Visitor, Business, Family, PR): /visas/
-- Destinations (USA, Canada, Japan, UK, Australia, Germany, Italy, New Zealand, UAE, Singapore): /destinations/
-- About Us: /about/
-- Contact & WhatsApp Enquiry: /contact/
-- Sitemap: /sitemap-index.xml
+## Core Pages
 
-## Disclaimer
-Himanshi International is a private consultancy and is not affiliated with any government or embassy. Final visa decisions are made solely by the relevant immigration authorities.
+- [Home](https://www.himanshiinternational.com/): Overview of visa services, application process, success metrics, and country directory.
+- [Visa Services](https://www.himanshiinternational.com/visas/): Detailed scope for student, work, tourist, business, family, and permanent residency visas plus FAQs.
+- [Destinations](https://www.himanshiinternational.com/destinations/): Country guides, required documents, and top universities across 10 key destinations.
+- [About Us](https://www.himanshiinternational.com/about/): Consultancy mission, transparent fee policy, and end-to-end filing workflow.
+- [Contact & Enquiry](https://www.himanshiinternational.com/contact/): Office address, phone, WhatsApp consultation form, and embedded map.
+- [XML Sitemap](https://www.himanshiinternational.com/sitemap-index.xml): Canonical index of all public pages.
+
+## Destinations
+
+- [United States Visa Consultants](https://www.himanshiinternational.com/destinations/united-states/): F-1 student, B1/B2 visitor, and work visa guidance.
+- [Canada Visa Consultants](https://www.himanshiinternational.com/destinations/canada/): Study permits, work permits, visitor visas, and permanent residence.
+- [Japan Visa Consultants](https://www.himanshiinternational.com/destinations/japan/): Student, work, visitor, and business visa guidance.
+- [United Kingdom Visa Consultants](https://www.himanshiinternational.com/destinations/united-kingdom/): Student, Skilled Worker, family, and visitor visas.
+- [Australia Visa Consultants](https://www.himanshiinternational.com/destinations/australia/): Student, skilled migration, visitor, and partner visas.
+- [Germany Visa Consultants](https://www.himanshiinternational.com/destinations/germany/): Study, job-seeking, work, and Schengen visit visas.
+- [Italy Visa Consultants](https://www.himanshiinternational.com/destinations/italy/): Study, work, and Schengen visit visas.
+- [New Zealand Visa Consultants](https://www.himanshiinternational.com/destinations/new-zealand/): Student, work, visitor, and resident visas.
+- [United Arab Emirates Visa Consultants](https://www.himanshiinternational.com/destinations/united-arab-emirates/): Visit, business, and employment visa support.
+- [Singapore Visa Consultants](https://www.himanshiinternational.com/destinations/singapore/): Visitor, business, study, and employment passes.
+
+## Contact & Location
+
+- Contact Person: Hemraj Dangi
+- Phone / WhatsApp: [+91 90392 97847](tel:+919039297847)
+- Email: [himanshi.international96@gmail.com](mailto:himanshi.international96@gmail.com)
+- Address: Ward No. 05, Bus Stand, 467/2, in front of Balaji Mandir, Soyat Kalan, Madhya Pradesh 465449, India
+- Map: [Google Maps Location](https://maps.app.goo.gl/bX6SzyqXYs19ELtR8)
+- Hours: Monday to Saturday, 10:00 AM to 6:00 PM

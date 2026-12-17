@@ -26,20 +26,22 @@ export default function NationTabs({ regions }: { regions: Record<string, Countr
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.ul key={active} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${active}`} className="nation-grid"
-          initial="hide" animate="show" exit="hide"
-          variants={{ hide: { opacity: 0, transition: { duration: still ? 0 : 0.12 } }, show: { opacity: 1, transition: { staggerChildren: still ? 0 : 0.035 } } }}>
-          {regions[active].map((c) => (
-            <motion.li key={c.name} variants={{ hide: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
-              <a href={c.href}>
-                <img src={`/flags/${c.flag}.svg`} alt="" width="44" height="44" loading="lazy" />
-                <span>{c.name}</span>
-              </a>
-            </motion.li>
-          ))}
-        </motion.ul>
-      </AnimatePresence>
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${active}`}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.ul key={active} className="nation-grid"
+            initial="hide" animate="show" exit="hide"
+            variants={{ hide: { opacity: 0, transition: { duration: still ? 0 : 0.12 } }, show: { opacity: 1, transition: { staggerChildren: still ? 0 : 0.035 } } }}>
+            {regions[active].map((c) => (
+              <motion.li key={c.name} variants={{ hide: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
+                <a href={c.href}>
+                  <img src={`/flags/${c.flag}.svg`} alt="" width="44" height="44" loading="lazy" />
+                  <span>{c.name}</span>
+                </a>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
